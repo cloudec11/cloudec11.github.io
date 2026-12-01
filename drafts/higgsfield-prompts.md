@@ -18,7 +18,7 @@ shown. Use the file you liked best if you run a prompt more than once.
 > calligraphy nib. The line swells thicker and thinner with pressure, like Bodoni letterforms.
 > Faint paper fibres, soft raking light from the left, very shallow depth of field. Locked-off
 > camera. No hands, no pen, no text, no letters, no logos, no people, no sparkles, no glow. Calm,
-> editorial, high-end print studio."
+> editorial, high-end print studio. "
 >
 > Generate 2 variants.
 
