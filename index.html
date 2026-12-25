@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/hero.css">
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='night';if(t){r.dataset.theme=t;var c={paper:'#efe8dc',night:'#12110f',slate:'#eceff2',terminal:'#0a0e0b',blueprint:'#0f2240'}[t];if(c)document.querySelector('meta[name="theme-color"]').content=c}})()</script>
+<script>(function(){var r=document.documentElement,m=/[?&]lang=(en|fr|zh)\b/.exec(location.search),l=m&&m[1];try{l=l||localStorage.getItem('lang')}catch(e){}if(l!=='fr'&&l!=='zh')return;r.dataset.lang=l;r.lang=l==='fr'?'fr-CA':'zh-Hans';r.classList.add('lang-wait');setTimeout(function(){r.classList.remove('lang-wait')},2500);var s=document.createElement('script');s.src='assets/lang/'+l+'.js';s.dataset.langFile=l;document.head.appendChild(s)})()</script>
 <script>document.documentElement.classList.add('js');if(/[?&]motion=1/.test(location.search))document.documentElement.classList.add('force-motion');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},3000)</script>
 </head>
 <body id="top">
@@ -50,6 +51,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="lang" hidden></div>
     <div class="theme" hidden></div>
   </div>
 </header>
@@ -534,6 +536,7 @@
 </dialog>
 <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
 <script src="assets/theme.js" defer></script>
+<script src="assets/i18n.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/hero.js" defer></script>
 <script src="assets/field.js" defer></script>

@@ -261,6 +261,16 @@ i { font-style: normal; }
 .theme-menu button { width: 100%; color: var(--soft); transition: color .3s; }
 .theme-menu button:hover, .theme-menu button[aria-pressed="true"] { color: var(--ink); }
 .theme-menu button[aria-pressed="true"]::after { content: ""; width: 5px; height: 5px; margin-left: auto; border-radius: 50%; background: var(--gold); }
+/* Language picker (assets/i18n.js) shares the scheme picker's look */
+.lang { position: relative; margin-left: clamp(12px, 2vw, 28px); }
+.lang + .theme { margin-left: clamp(8px, 1.4vw, 20px); }
+.lang-wait body { visibility: hidden; }
+/* Chinese: system faces, tighter tracking (wide gaps between characters read as broken words)
+   and a little more line height for full-height glyphs */
+:root:lang(zh) { --sans: Jost, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+:lang(zh) :is(.k, .nav li a, .mark, .nav-cv, .theme-btn, .theme-menu button, .btn, .stack) { letter-spacing: .08em; }
+:lang(zh) :is(h1, h2, h3, .proj-name) { letter-spacing: 0; line-height: 1.25; }
+:root:lang(fr) .hero h1 { max-width: 21ch; text-wrap: wrap; }
 /* First-visit hint (assets/theme.js): a hand-drawn arrow curling up to the swatch. It draws
    in, bobs gently, and fades out on scroll or once the menu is opened. */
 .theme-hint {
@@ -987,7 +997,8 @@ html:not(.js) .proj-more { display: none; }
   .nav ul { gap: 18px; }
   .nav li a, .mark, .nav-cv { letter-spacing: .12em; }
   .nav-cv { margin-left: 12px; padding-left: 12px; background-position-x: 12px; }
-  .theme { margin-left: 14px; }
+  .lang { margin-left: 4px; }
+  .lang + .theme { margin-left: 0; }
   .theme-label { display: none; }
   .theme-hint { right: 10px; }
   .theme-hint-t { font-size: 12px; }
@@ -1025,6 +1036,17 @@ html:not(.js) .proj-more { display: none; }
 
   .foot-cta { flex-direction: column; align-items: stretch; }
   .foot-mail { text-align: center; }
+}
+
+/* Small phones: tighter tracking makes room for the language and colour buttons. On the
+   narrowest, Contact goes too; Copy email is right below the name. */
+@media (max-width: 400px) {
+  .nav li a, .mark, .nav-cv, .lang .theme-btn { letter-spacing: .05em; }
+  .mark { white-space: nowrap; }
+}
+@media (max-width: 350px) {
+  .nav-row > nav { display: none; }
+  .nav .lang { margin-left: auto; }
 }
 
 /* Motion always plays: the OS reduced-motion setting is intentionally ignored. */

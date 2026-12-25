@@ -1,6 +1,39 @@
 /* Colour schemes. The choice is kept in localStorage and applied before first paint by the
    inline script in <head>; with nothing saved, a dark system setting gets Night.
    This file builds the picker in the nav: a swatch button that opens a short list. */
+// A nav button that opens a short list, with arrow keys, Escape, and closing when you click or
+// tab away. Shared with the language picker (assets/i18n.js). `pick` gets the button's data-pick.
+window.navMenu = (holder, pick) => {
+  const btn = holder.querySelector('.theme-btn'), menu = holder.querySelector('.theme-menu');
+  const toggle = (open) => {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) (menu.querySelector('[aria-pressed="true"]') || menu.querySelector('button')).focus();
+  };
+
+  btn.addEventListener('click', () => toggle(menu.hidden));
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pick]');
+    if (!b) return;
+    pick(b.dataset.pick);
+    toggle(false);
+    btn.focus();
+  });
+  menu.addEventListener('keydown', (e) => {
+    const items = [...menu.querySelectorAll('button')];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+    }
+  });
+  holder.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !holder.contains(e.target)) toggle(false); });
+  holder.addEventListener('focusout', (e) => { if (!menu.hidden && !holder.contains(e.relatedTarget)) toggle(false); });
+};
+
 (() => {
   const root = document.documentElement;
   const holder = document.querySelector('.theme');
@@ -32,6 +65,7 @@
     const id = current();
     const t = THEMES.find((x) => x[0] === id) || THEMES[0];
     now.innerHTML = sw(t[2], t[3]) + `<span class="theme-label">${t[1]}</span>`;
+    window.i18n?.scan(now);
     menu.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === id)));
     if (meta) meta.content = t[2];
   };
@@ -41,33 +75,7 @@
     paint();
     dispatchEvent(new CustomEvent('themechange', { detail: id }));
   };
-  const toggle = (open) => {
-    menu.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-    if (open) (menu.querySelector('[aria-pressed="true"]') || menu.querySelector('button')).focus();
-  };
-
-  btn.addEventListener('click', () => toggle(menu.hidden));
-  menu.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-pick]');
-    if (!b) return;
-    apply(b.dataset.pick);
-    toggle(false);
-    btn.focus();
-  });
-  menu.addEventListener('keydown', (e) => {
-    const items = [...menu.querySelectorAll('button')];
-    const i = items.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
-    }
-  });
-  holder.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); }
-  });
-  document.addEventListener('click', (e) => { if (!menu.hidden && !holder.contains(e.target)) toggle(false); });
-  holder.addEventListener('focusout', (e) => { if (!menu.hidden && !holder.contains(e.relatedTarget)) toggle(false); });
+  window.navMenu(holder, apply);
   paint();
 
   // First-visit hint: a hand-drawn arrow up to the swatch, "Try a colour scheme". It shows

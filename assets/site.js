@@ -6,6 +6,7 @@
   const root = document.documentElement;
   const still = false; // always animate, regardless of the OS reduced-motion setting
   const pointer = matchMedia('(hover: hover) and (min-width: 861px)');
+  const tr = (s) => window.i18n?.t(s) ?? s; // assets/i18n.js
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   // 1. Reveals. Rows rise, headings wipe, numbers count, the footer name builds.
@@ -90,7 +91,7 @@
       e.preventDefault();
       if (!(await copyText(mail))) { location.href = btn.href; return; }
       btn.classList.add('is-copied');
-      if (status) status.textContent = `${mail} copied to clipboard`;
+      if (status) status.textContent = `${mail} ${tr('copied to clipboard')}`;
       clearTimeout(t);
       t = setTimeout(() => { btn.classList.remove('is-copied'); if (status) status.textContent = ''; }, 2400);
     });
@@ -318,13 +319,13 @@
     a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      const id = a.dataset.video, title = a.dataset.title || 'Demo video';
+      const id = a.dataset.video, title = tr(a.dataset.title || 'Demo video');
       if (screen && a.closest('.case')) {
         screen.querySelectorAll('iframe, .screen-close').forEach((n) => n.remove());
         const close = document.createElement('button');
         close.type = 'button';
         close.className = 'screen-close k';
-        close.textContent = 'Close video';
+        close.textContent = tr('Close video');
         close.addEventListener('click', () => { screen.querySelector('iframe')?.remove(); close.remove(); a.focus(); });
         screen.prepend(embed(id, title));
         screen.append(close);
