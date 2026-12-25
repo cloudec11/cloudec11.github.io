@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-11-15T01:34:55.299Z",
         "reason": "user confirmed: drafts/next-prompt.md says keep the cream, ink and gold palette and that the cream-palette finding is expected and stays"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": [
+          "drafts/art/art.html"
+        ],
+        "createdAt": "2026-12-25T00:00:51.942Z",
+        "reason": "Claude: Geist Mono is the site's existing code font (--mono in assets/site.css); the drawn images match it"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "drafts/art/art.html"
+        ],
+        "createdAt": "2026-12-25T00:00:56.236Z",
+        "reason": "Claude: false positive, detector assumes a white page; the body is #151311 and the text flagged on #5a5247 is cream #efe8dc"
       }
     ]
   }

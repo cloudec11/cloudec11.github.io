@@ -29,6 +29,7 @@ assets/og.png           social share image (1200x630)
 assets/favicon.svg      site icon; apple-touch-icon.png is rendered from it
 drafts/og/              HTML sources for og.png and apple-touch-icon.png
 drafts/raw/             original screenshots the images in assets/img/ were made from
+drafts/art/             source for the drawn project images (Qwen, OpenPod latency, CSUS)
 CNAME                   custom domain for GitHub Pages
 ```
 

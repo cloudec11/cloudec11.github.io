@@ -562,14 +562,6 @@ html:not(.js) .proj-more { display: none; }
 .thumb-in > :first-child, .thumb-in > .on { clip-path: inset(0); }
 .thumb-in > .on { z-index: 1; }
 .thumb-in .tall { object-position: 50% 58%; }
-.thumb-type {
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;
-  padding: 12px 14px;
-  font: 400 clamp(13px, 1.1vw, 16px)/1.15 var(--mono);
-  letter-spacing: -.01em;
-  color: var(--on-surf);
-}
-.thumb-type span + span { color: var(--gold-l); }
 .proj.is-open .thumb { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 
 @media (hover: hover) and (min-width: 861px) {
@@ -640,18 +632,6 @@ html:not(.js) .proj-more { display: none; }
 /* The first frame is the base and always shows; later frames wipe over it and back off */
 .pc-screen .frame:first-child { clip-path: inset(0); transform: none; }
 .pc-screen .frame-contain { object-fit: contain; object-position: 50% 50%; }
-.frame-type {
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: clamp(20px, 3vw, 40px);
-  background: var(--surf);
-  color: var(--gold-l);
-}
-.frame-type b {
-  font: 400 clamp(28px, 3.6vw, 56px)/1.02 var(--mono);
-  letter-spacing: -.03em;
-  color: var(--on-surf);
-  max-width: 14ch;
-}
 .proj.is-open .proj-name { font-size: clamp(34px, 3.8vw, 60px); line-height: 1; letter-spacing: -.025em; transition: font-size .6s var(--out); }
 /* A row closing because another opened collapses at once (site.js keeps the scroll still) */
 .proj.no-anim .proj-case, .proj.no-anim .proj-case-in > *, .proj.no-anim .proj-name, .proj.no-anim .thumb { transition: none !important; }

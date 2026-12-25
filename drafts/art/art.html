@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Source for the drawn project images. Open with ?a=<id> at 1600x1000 and screenshot it.
+     Figures: qwen-* from cloudec11/dryft-challenge notes/attempts.md (runs 0 and 7),
+     openpod-latency from cloudec11/HackWestern13 pod/infer/bench/2026-11-22/table.md. -->
+<html lang="en"><meta charset="utf-8"><title>Project art</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Jost:wght@400;500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1000px;overflow:hidden;background:#151311;color:#efe8dc;font:400 50px/1.15 Jost}
+.a{display:none;position:absolute;inset:0;padding:80px 90px}
+.a.on{display:flex;flex-direction:column;justify-content:space-between}
+h1{font:500 68px/1.05 Jost;letter-spacing:-.015em}
+.m{font-family:"Geist Mono";letter-spacing:-.03em}
+.dim{color:#a89f90}.g{color:#d9b97f}
+.row{display:grid;grid-template-columns:250px 1fr;align-items:center}
+.bars{display:grid;gap:10px}
+.bar{height:58px;display:flex;align-items:center;gap:24px;white-space:nowrap}
+.bar i{display:block;height:100%;background:#5a5247}
+.bar.e{height:104px}.bar.e i{background:#d9b97f}
+.bar.e .m{font-size:84px;color:#d9b97f}
+svg{display:block;width:100%}
+</style>
+<section class="a" id="qwen-speed"><h1>Decode speed against the baseline</h1>
+<div style="display:grid;gap:38px" id="sp"></div></section>
+
+<section class="a" id="qwen-fused"><h1>Kernel launches per layer</h1>
+<div><p class="dim" style="margin-bottom:20px">First engine: 10</p><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:14px" id="ten"></div></div>
+<div><p class="g" style="margin-bottom:20px">Fused: 5</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px" id="five"></div></div></section>
+
+<section class="a" id="qwen-token"><h1>Tokens made in 25 milliseconds</h1>
+<div><p class="dim" style="margin-bottom:20px">Transformers baseline</p><div style="height:170px;background:#5a5247;display:flex;align-items:center;padding-left:36px;font-size:72px" class="m">1</div></div>
+<div><p class="g" style="margin-bottom:20px">This engine, 3.9 ms each</p><div id="tk" style="display:flex;gap:8px;height:250px;overflow:hidden"></div></div></section>
+
+<section class="a" id="openpod-latency"><h1>Camera to result, 99th percentile</h1><div style="display:grid;gap:52px" id="lat"></div></section>
+
+<section class="a" id="csus" style="padding:0"><svg viewBox="0 0 1600 1000" height="1000" fill="none" stroke="#efe8dc" stroke-width="5">
+<rect x="150" y="130" width="1060" height="740" rx="22" fill="#1e1b18"/><path d="M150 210H1210"/>
+<g fill="#d9b97f" stroke="none"><circle cx="196" cy="170" r="11"/><circle cx="232" cy="170" r="11" opacity=".6"/><circle cx="268" cy="170" r="11" opacity=".35"/></g>
+<text x="205" y="330" fill="#efe8dc" stroke="none" font-family="Jost" font-weight="500" font-size="76">Computer Science</text>
+<text x="205" y="415" fill="#efe8dc" stroke="none" font-family="Jost" font-weight="500" font-size="76">Undergrad Society</text>
+<g id="cards"></g>
+<rect x="1090" y="330" width="350" height="600" rx="44" fill="#151311" stroke="#d9b97f" stroke-width="6"/><path d="M1215 372H1315" stroke="#d9b97f" stroke-width="8" stroke-linecap="round"/>
+<g id="ph"></g></svg></section>
+<script>
+const q=s=>document.querySelector(s);
+q('#sp').innerHTML=[['Batch 1',39.5,244.4],['Batch 4',115.6,482.2],['Batch 16',582.8,2858.8]].map(([n,a,b])=>{const x=b/a,u=125;
+return `<div class="row"><span>${n}</span><div class="bars"><div class="bar"><i style="width:${u}px"></i><span class="m dim" style="font-size:44px">${a} tok/s</span></div><div class="bar e"><i style="width:${x*u}px"></i><span class="m">${x.toFixed(1)}×</span></div></div></div>`}).join('');
+q('#ten').innerHTML='<i style="height:150px;background:#5a5247;display:block"></i>'.repeat(10);
+q('#five').innerHTML=[['QKV','norm'],['Attention','RoPE, cache'],['Output','residual'],['Gate, up','SwiGLU'],['Down','residual']].map(([a,b])=>`<div style="height:300px;background:#d9b97f;color:#151311;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between"><b style="font:500 50px/1 Jost">${a}</b><span style="font-size:42px;line-height:1.05">+ ${b}</span></div>`).join('');
+{const n=25.2/3.883;q('#tk').innerHTML=[...Array(Math.ceil(n))].map((_,i)=>`<div class="m" style="flex:0 0 calc((100% - 48px)/${n}*${Math.min(1,n-i)});background:#d9b97f;color:#151311;font-size:84px;display:flex;align-items:center;padding-left:28px;${i+1>n?'opacity:.45':''}">${i+1>n?'':i+1}</div>`).join('');}
+q('#lat').innerHTML=[['Idle',128.8,'#5a5247','#efe8dc'],['CPU overloaded',2605.4,'#c4604a','#efe8dc'],['Overloaded, real-time priority',149.8,'#d9b97f','#d9b97f']].map(([n,v,c,t])=>`<div><p style="margin-bottom:16px">${n}</p><div class="bar" style="height:110px"><i style="width:${v/2605.4*930}px;background:${c}"></i><span class="m" style="font-size:80px;color:${t}">${Math.round(v).toLocaleString('en')} ms</span></div></div>`).join('');
+const L=(x,y,w,o=.35)=>`<path d="M${x} ${y}h${w}" stroke-width="10" stroke-linecap="round" opacity="${o}"/>`;
+q('#cards').innerHTML=['Events','News','Resources'].map((t,i)=>{const x=205+i*282;return `<rect x="${x}" y="500" width="258" height="300" rx="12" fill="#151311" stroke-width="4"/><text x="${x+26}" y="572" fill="#d9b97f" stroke="none" font-family="Jost" font-size="46">${t}</text>${L(x+30,640,190)}${L(x+30,685,150)}${L(x+30,730,175)}`}).join('');
+q('#ph').innerHTML=['Events','News','Resources'].map((t,i)=>{const y=420+i*160;return `<rect x="1122" y="${y}" width="286" height="136" rx="12" fill="#1e1b18" stroke-width="4"/><text x="1146" y="${y+60}" fill="#d9b97f" stroke="none" font-family="Jost" font-size="44">${t}</text>${L(1150,y+100,170)}`}).join('');
+q('#'+new URLSearchParams(location.search).get('a')).classList.add('on');
+</script></html>

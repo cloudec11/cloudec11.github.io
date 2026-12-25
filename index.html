@@ -283,11 +283,11 @@
           <a class="tlink" target="_blank" rel="noopener" href="https://devpost.com/software/pod-81c6ei">Devpost<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
           <a class="tlink" target="_blank" rel="noopener" href="https://github.com/cloudec11/HackWestern13">Read the code<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
-        <div class="thumb" aria-hidden="true"><div class="thumb-in"><img class="tall" src="assets/img/openpod.jpg" width="600" height="805" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="thumb" aria-hidden="true"><div class="thumb-in"><img class="tall" src="assets/img/openpod.jpg" width="600" height="805" alt="" loading="lazy" decoding="async"><img src="assets/img/openpod-habitat.jpg" width="1600" height="1000" alt="" loading="lazy" decoding="async"><img src="assets/img/openpod-latency.png" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div></div>
         <div class="proj-case" id="case-openpod">
           <div class="proj-case-in">
             <div class="pc-text"><ol class="steps"><li><button class="pc-step" type="button" data-step="0"><span class="k" aria-hidden="true">01</span><span>A Raspberry Pi 5 on QNX 8.0 runs EfficientDet-Lite0 through QNX's TensorFlow Lite port, about 68 ms per frame.</span></button></li><li><button class="pc-step" type="button" data-step="1"><span class="k" aria-hidden="true">02</span><span>Each stage is its own real-time process under a supervisor that restarts crashes; store-and-forward lost 0 of 45 visits in an outage.</span></button></li><li><button class="pc-step" type="button" data-step="2"><span class="k" aria-hidden="true">03</span><span>The ground station estimates density per zone, runs 1,000 ten-year forecasts and suggests where conservation money cuts extinction risk most.</span></button></li></ol><p class="k stack">QNX 8.0 · Raspberry Pi 5 · C · TensorFlow Lite · Python · SQLite</p></div>
-            <div class="pc-screen"><img class="frame frame-contain" src="assets/img/openpod.jpg" width="600" height="805" alt="The OpenPod prototype: a Logitech webcam under a white conical hat, mounted on a servo above a Raspberry Pi 5 case" loading="lazy" decoding="async"><div class="frame frame-type" role="img" aria-label="Under full CPU load at real-time priority: 11.2 frames per second, 150 millisecond p99 latency"><span class="k">Under full CPU load</span><b>11.2 fps, 150 ms p99</b></div><div class="frame frame-type" role="img" aria-label="Each sighting record is about 160 bytes"><span class="k">Per sighting</span><b>~160 bytes, no video</b></div></div>
+            <div class="pc-screen"><img class="frame frame-contain" src="assets/img/openpod.jpg" width="600" height="805" alt="The OpenPod prototype: a Logitech webcam under a white conical hat, mounted on a servo above a Raspberry Pi 5 case" loading="lazy" decoding="async"><img class="frame" src="assets/img/openpod-latency.png" width="1600" height="1000" alt="Camera to result time at the 99th percentile: 129 milliseconds idle, 2,605 with the CPU overloaded, and 150 when overloaded with real-time priority" loading="lazy" decoding="async"><img class="frame" src="assets/img/openpod-habitat.jpg" width="1600" height="1000" alt="OpenPod&#39;s habitat view running on simulated data: a forest with a bear, deer and a rabbit, and a panel of species counts" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </article>
@@ -302,11 +302,11 @@
           <span>Hack the North 2026</span>
           <a class="tlink" target="_blank" rel="noopener" href="https://github.com/cloudec11/dryft-challenge">Read the code<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
-        <div class="thumb" aria-hidden="true"><div class="thumb-in"><div class="thumb-type"><span>6.2&times; faster</span><span>Qwen3-4B on H100</span></div></div></div>
+        <div class="thumb" aria-hidden="true"><div class="thumb-in"><img src="assets/img/qwen-speed.png" width="1600" height="1000" alt="" loading="lazy" decoding="async"><img src="assets/img/qwen-fused.png" width="1600" height="1000" alt="" loading="lazy" decoding="async"><img src="assets/img/qwen-token.png" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div></div>
         <div class="proj-case" id="case-qwen">
           <div class="proj-case-in">
             <div class="pc-text"><ol class="steps"><li><button class="pc-step" type="button" data-step="0"><span class="k" aria-hidden="true">01</span><span>Replaced the Transformers decode loop with a custom forward pass, a static KV cache and a CUDA-graphed decode step.</span></button></li><li><button class="pc-step" type="button" data-step="1"><span class="k" aria-hidden="true">02</span><span>Fused Triton kernels read each weight once and fold RMSNorm, the residual add and SwiGLU into the matrix multiply.</span></button></li><li><button class="pc-step" type="button" data-step="2"><span class="k" aria-hidden="true">03</span><span>Each decode step fell from about 25 ms to 3.9 ms, tracked across 25 official runs and 23 engine versions.</span></button></li></ol><p class="k stack">Python · PyTorch · Triton · CUDA graphs · H100 · Codex · Claude</p></div>
-            <div class="pc-screen"><div class="frame frame-type" role="img" aria-label="Batch 1: 39.5 to 244.4 tokens per second"><span class="k">Batch 1</span><b>39.5 &rarr; 244.4 tokens/s</b></div><div class="frame frame-type" role="img" aria-label="Batch 16: 582.8 to 2,858.8 tokens per second"><span class="k">Batch 16</span><b>582.8 &rarr; 2,858.8 tokens/s</b></div><div class="frame frame-type" role="img" aria-label="Per token: about 25 milliseconds down to 3.9"><span class="k">Per token</span><b>25 ms &rarr; 3.9 ms</b></div></div>
+            <div class="pc-screen"><img class="frame" src="assets/img/qwen-speed.png" width="1600" height="1000" alt="Decode speed against the baseline: 6.2 times at batch 1, 4.2 times at batch 4 and 4.9 times at batch 16" loading="lazy" decoding="async"><img class="frame" src="assets/img/qwen-fused.png" width="1600" height="1000" alt="Kernel launches per layer cut from 10 in the first engine to 5 fused ones: QKV, attention, output, gate and up, and down" loading="lazy" decoding="async"><img class="frame" src="assets/img/qwen-token.png" width="1600" height="1000" alt="In the 25 milliseconds the Transformers baseline takes to make one token, this engine makes more than six, at 3.9 milliseconds each" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </article>
@@ -364,7 +364,7 @@
           <span>Hack the 6ix 2023</span>
           <a class="tlink" target="_blank" rel="noopener" href="https://devpost.com/software/guidebot">Devpost<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
-        <div class="thumb" aria-hidden="true"><div class="thumb-in"><div class="thumb-type"><span>ESP32 robot guide</span><span>TensorFlow vision</span></div></div></div>
+        <div class="thumb" aria-hidden="true"><div class="thumb-in"><img src="assets/img/guidebot-home.jpg" width="1600" height="1000" alt="" loading="lazy" decoding="async"><img src="assets/img/guidebot-nav.png" width="1536" height="960" alt="" loading="lazy" decoding="async"></div></div>
       </article>
 
       <article class="row proj" data-reveal>
@@ -397,7 +397,7 @@
           <span class="hl">Western University</span>
           <span>Dec 2024 to May 2026</span>
         </div>
-        <div class="thumb" aria-hidden="true"><div class="thumb-in"><div class="thumb-type"><span>100+ members</span><span>React, responsive</span></div></div></div>
+        <div class="thumb" aria-hidden="true"><div class="thumb-in"><img src="assets/img/csus.png" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div></div>
       </article>
 
       <article class="row proj proj-plain" data-reveal>
@@ -410,7 +410,7 @@
           <span>Jul 2023</span>
           <a class="tlink" target="_blank" rel="noopener" href="https://github.com/cloudec11/CompostCan">Read the code<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
-        <div class="thumb" aria-hidden="true"><div class="thumb-in"><div class="thumb-type"><span>Compost Can</span><span>Product concept site</span></div></div></div>
+        <div class="thumb" aria-hidden="true"><div class="thumb-in"><img src="assets/img/compostcan.jpg" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div></div>
       </article>
     </div>
   </div>
